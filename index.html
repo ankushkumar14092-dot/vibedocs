@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>VibeDocs — Turn One Idea Into 6 Planning Documents with AI</title>
+  <meta name="description" content="VibeDocs (Vibe Docs) turns a single project idea into 6 ready-to-build planning documents — PRD, TRD, App Flow, UI/UX brief, Backend Schema, and Implementation Plan — streamed live by AI. Free, instant, and built for vibe coders." />
+  <meta name="keywords" content="VibeDocs, Vibe Docs, PRD generator, technical requirements document, AI planning docs, app flow, backend schema, implementation plan, vibe coding, product requirements, AI product manager" />
+  <meta name="author" content="VibeDocs" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://vibe-docs-automation.vercel.app/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vibe-docs-automation.vercel.app/" />
+  <meta property="og:title" content="VibeDocs — One Idea, 6 Planning Documents, Instantly" />
+  <meta property="og:description" content="Describe your app in a sentence. Get a PRD, TRD, App Flow, UI/UX brief, Backend Schema, and Implementation Plan — generated live by AI, ready to feed any coding agent." />
+  <meta property="og:site_name" content="VibeDocs" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://vibe-docs-automation.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://vibe-docs-automation.vercel.app/" />
+  <meta name="twitter:title" content="VibeDocs — One Idea → 6 Planning Documents" />
+  <meta name="twitter:description" content="The fastest way to go from idea to a complete, consistent set of build-ready planning documents. Streamed live by AI." />
+  <meta name="twitter:image" content="https://vibe-docs-automation.vercel.app/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Vibe Docs",
+    "url": "https://vibe-docs-automation.vercel.app/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "description": "Turn one project idea into six consistent planning documents (PRD, TRD, App Flow, UI/UX, Backend Schema, Implementation Plan) generated live by AI.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is it really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — describe an idea and generate. There is no account, paywall, or usage limit on the interface." } },
+      { "@type": "Question", "name": "What can I do with the documents?", "acceptedAnswer": { "@type": "Answer", "text": "Feed them to any AI coding agent (Cursor, Claude Code, etc.), drop them in your repo's docs folder, or use them to brief a team. The Markdown is yours." } },
+      { "@type": "Question", "name": "Why six documents instead of one?", "acceptedAnswer": { "@type": "Answer", "text": "Splitting planning into focused documents keeps each one detailed and lets every later doc build on the decisions made earlier — exactly how a strong product team scopes a project." } },
+      { "@type": "Question", "name": "How long does generation take?", "acceptedAnswer": { "@type": "Answer", "text": "Usually well under a minute for the full set. Each document streams in live, so you see progress immediately rather than waiting on a blank screen." } },
+      { "@type": "Question", "name": "Can I edit the output?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. The documents are a starting point — copy them, tweak them, and regenerate with a more detailed idea any time." } }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230c0b09'/><rect x='6' y='4' width='16' height='20' fill='%23ebe6da'/><rect x='10' y='8' width='16' height='20' fill='%23d4cfc0'/><rect x='14' y='12' width='16' height='20' fill='%23c8f542'/></svg>" />
+
+  <style>
+    :root {
+      --void: #0c0b09;
+      --panel: #161410;
+      --panel-2: #1e1b15;
+      --paper: #ebe6da;
+      --paper-dim: #b7b1a2;
+      --line: #2c2922;
+      --line-hi: #3f3b32;
+      --accent: #c8f542;
+      --accent-ink: #0c0b09;
+      --warn: #ff6b4a;
+      --ok: #c8f542;
+      --font-display: "Instrument Serif", Georgia, serif;
+      --font-body: "Outfit", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --r: 2px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--paper);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      background: var(--void);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Atmosphere — layered studio backdrop */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background: #080705;
+    }
+
+    /* Base wash + warm depth */
+    .atmosphere .base {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 100% 80% at 50% -10%, #1a1812 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 100% 100%, #14120e 0%, transparent 50%),
+        radial-gradient(ellipse 50% 40% at 0% 60%, #12100c 0%, transparent 45%),
+        linear-gradient(165deg, #12100c 0%, #0c0b09 45%, #080705 100%);
+    }
+
+    /* Soft lime key light (restrained, not glow-orb) */
+    .atmosphere .spot {
+      position: absolute;
+      width: 70vw;
+      height: 70vw;
+      max-width: 900px;
+      max-height: 900px;
+      top: -18%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(200, 245, 66, 0.11) 0%, rgba(200, 245, 66, 0.03) 35%, transparent 68%);
+      filter: blur(8px);
+      animation: spotDrift 18s ease-in-out infinite alternate;
+    }
+    .atmosphere .spot.s2 {
+      width: 55vw;
+      height: 55vw;
+      top: auto;
+      bottom: -20%;
+      left: -12%;
+      right: auto;
+      background: radial-gradient(circle, rgba(235, 230, 218, 0.07) 0%, transparent 65%);
+      animation-duration: 22s;
+      animation-direction: alternate-reverse;
+    }
+    @keyframes spotDrift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-4%, 6%) scale(1.08); }
+    }
+
+    /* Diagonal light shaft */
+    .atmosphere .shaft {
+      position: absolute;
+      top: -20%;
+      left: 42%;
+      width: 28%;
+      height: 140%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(235, 230, 218, 0.015) 40%,
+        rgba(200, 245, 66, 0.04) 50%,
+        rgba(235, 230, 218, 0.015) 60%,
+        transparent 100%
+      );
+      transform: rotate(-18deg);
+      filter: blur(20px);
+      animation: shaftPulse 10s ease-in-out infinite;
+    }
+    @keyframes shaftPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    /* Blueprint grid */
+    .atmosphere .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(235, 230, 218, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(235, 230, 218, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      background-position: center top;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, black 10%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, black 10%, transparent 72%);
+    }
+    .atmosphere .grid-fine {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200, 245, 66, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 245, 66, 0.04) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.35;
+      mask-image: radial-gradient(ellipse 50% 45% at 70% 20%, black 0%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse 50% 45% at 70% 20%, black 0%, transparent 70%);
+    }
+
+    /* Horizon rule */
+    .atmosphere .horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 58%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 5%,
+        rgba(235, 230, 218, 0.08) 30%,
+        rgba(200, 245, 66, 0.18) 50%,
+        rgba(235, 230, 218, 0.08) 70%,
+        transparent 95%
+      );
+      opacity: 0.7;
+    }
+
+    /* Giant watermark numeral */
+    .atmosphere .mark {
+      position: absolute;
+      right: -2%;
+      top: 8%;
+      font-family: var(--font-display);
+      font-size: clamp(18rem, 42vw, 32rem);
+      line-height: 0.8;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(235, 230, 218, 0.06);
+      letter-spacing: -0.06em;
+      user-select: none;
+      transform: rotate(-6deg);
+      animation: markFade 12s ease-in-out infinite alternate;
+    }
+    @keyframes markFade {
+      from { opacity: 0.5; transform: rotate(-6deg) translateY(0); }
+      to { opacity: 1; transform: rotate(-4deg) translateY(12px); }
+    }
+
+    /* Film grain */
+    .atmosphere .grain {
+      position: absolute;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.07;
+      mix-blend-mode: overlay;
+      animation: grainShift 0.4s steps(3) infinite;
+    }
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-1.5%, 1%); }
+      50% { transform: translate(1%, -1.5%); }
+      75% { transform: translate(-0.5%, 0.5%); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* Soft vignette */
+    .atmosphere .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 85% 75% at 50% 40%, transparent 30%, rgba(8, 7, 5, 0.75) 100%);
+    }
+
+    /* Scanlines — very light */
+    .atmosphere .scan {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.08) 2px,
+        rgba(0, 0, 0, 0.08) 3px
+      );
+      opacity: 0.35;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 11, 9, 0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.25s;
+    }
+    nav.scrolled { border-bottom-color: var(--line); }
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand-nav {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--paper);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand-nav span { color: var(--accent); }
+    nav .links { display: flex; gap: 28px; font-size: 0.84rem; }
+    nav .links a {
+      color: var(--paper-dim);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    nav .links a:hover { color: var(--paper); }
+    @media (max-width: 700px) { nav .links { display: none; } }
+
+    /* ——— HERO ——— */
+    .hero {
+      position: relative;
+      padding: 56px 0 64px;
+      min-height: calc(100vh - 58px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-hero {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(4.5rem, 14vw, 9.5rem);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      margin: 0;
+      color: var(--paper);
+      animation: brandIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .brand-hero em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    @keyframes brandIn {
+      from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+      to { opacity: 1; transform: none; filter: none; }
+    }
+
+    .hero-stage {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      margin-top: 40px;
+      flex: 1;
+    }
+    @media (max-width: 900px) {
+      .hero-stage { grid-template-columns: 1fr; gap: 40px; }
+      .stack-stage { order: -1; min-height: 280px; }
+    }
+
+    .hero-copy { animation: rise 0.8s ease 0.15s both; }
+    .hero-line {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--paper-dim);
+      max-width: 28em;
+      margin: 0 0 32px;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+    .hero-line strong {
+      color: var(--paper);
+      font-weight: 500;
+    }
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-cta a.cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      border-radius: var(--r);
+      padding: 13px 22px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: filter 0.15s, transform 0.08s;
+    }
+    .hero-cta a.cta:hover { filter: brightness(1.08); }
+    .hero-cta a.cta:active { transform: translateY(1px); }
+    .hero-cta a.ghost-link {
+      color: var(--paper-dim);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--line-hi);
+      padding-bottom: 2px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .hero-cta a.ghost-link:hover {
+      color: var(--paper);
+      border-color: var(--paper-dim);
+    }
+    .hero-meta {
+      margin-top: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6a655a;
+    }
+
+    /* Generate section — 70% viewport composer */
+    #generate.block {
+      width: 70vw;
+      max-width: 70vw;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      box-sizing: border-box;
+    }
+    #generate.block .composer {
+      width: 100%;
+      max-width: none;
+      margin: 12px 0 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    #generate .composer-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(12px, 1.6vw, 16px);
+      gap: 10px;
+    }
+    #generate textarea {
+      flex: none;
+      min-height: 96px;
+      max-height: 180px;
+      height: 110px;
+      font-size: clamp(0.9rem, 1.2vw, 1rem);
+      line-height: 1.5;
+      color: var(--paper);
+      padding: 12px 14px;
+    }
+    #generate textarea::placeholder {
+      color: #9a9486;
+      opacity: 1;
+    }
+    #generate .term-bar {
+      font-size: clamp(0.78rem, 1.1vw, 0.88rem);
+      padding: clamp(10px, 1.4vw, 14px) clamp(12px, 1.6vw, 18px);
+      color: #cfc8b8;
+    }
+    #generate .term-bar .path { color: var(--paper); }
+    #generate .term-bar .kbd {
+      color: var(--paper);
+      border-color: var(--line-hi);
+      font-size: 0.8em;
+      padding: 3px 8px;
+    }
+    #generate .row {
+      margin-top: 0;
+      gap: clamp(8px, 1.2vw, 14px);
+    }
+    #generate button {
+      font-size: clamp(0.9rem, 1.2vw, 1rem);
+      padding: clamp(11px, 1.4vw, 14px) clamp(16px, 2vw, 22px);
+      font-weight: 650;
+    }
+    #generate .hint {
+      color: #b7b1a2;
+      font-size: clamp(0.8rem, 1.1vw, 0.9rem);
+    }
+    #generate .examples {
+      margin-top: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    #generate .chip {
+      width: 100%;
+      text-align: left;
+      font-size: clamp(0.78rem, 1.05vw, 0.86rem);
+      line-height: 1.35;
+      padding: 8px 12px;
+      color: #d8d2c4;
+      border-color: var(--line-hi);
+      white-space: normal;
+    }
+    #generate .chip:hover {
+      color: var(--paper);
+      border-color: var(--accent);
+    }
+    #generate .status {
+      font-size: clamp(0.85rem, 1.15vw, 0.95rem);
+      color: #cfc8b8;
+    }
+    #generate .toolbar,
+    #generate .docs {
+      width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+    }
+    #generate .docs .doc-title {
+      font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+    }
+    #generate .doc-state {
+      font-size: clamp(0.75rem, 1vw, 0.85rem);
+    }
+
+    @media (max-width: 900px) {
+      #generate.block {
+        width: 100%;
+        max-width: 100%;
+        left: auto;
+        transform: none;
+      }
+      #generate.block .composer {
+        min-height: auto;
+      }
+      #generate .examples {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 520px) {
+      #generate textarea {
+        min-height: 88px;
+        height: 100px;
+        font-size: 0.9rem;
+      }
+      #generate button {
+        width: 100%;
+        justify-content: center;
+      }
+      #generate .row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      #generate .hint {
+        text-align: center;
+      }
+      #generate .term-bar .kbd { display: none; }
+    }
+
+    /* Terminal composer */
+    .composer {
+      background: var(--panel);
+      border: 1px solid var(--line-hi);
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: 0 24px 80px -40px rgba(0, 0, 0, 0.8);
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel-2);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--paper-dim);
+      letter-spacing: 0.04em;
+    }
+    .term-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--line-hi);
+    }
+    .term-dot.on {
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(200, 245, 66, 0.5);
+      animation: pulseDot 2.2s ease infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200, 245, 66, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(200, 245, 66, 0); }
+    }
+    .term-bar .path { margin-left: 6px; flex: 1; }
+    .term-bar .kbd {
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: var(--r);
+      color: var(--paper-dim);
+    }
+
+    .composer-body { padding: 14px; }
+    textarea {
+      width: 100%;
+      min-height: 128px;
+      resize: vertical;
+      background: var(--void);
+      color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    textarea::placeholder { color: #9a9486; }
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+      border-radius: var(--r);
+      padding: 11px 18px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.15s, transform 0.08s;
+    }
+    button:hover:not(:disabled) { filter: brightness(1.08); }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; filter: none; }
+    button.ghost {
+      background: transparent;
+      border: 1px solid var(--line-hi);
+      color: var(--paper);
+    }
+    button.ghost:hover:not(:disabled) {
+      border-color: var(--paper-dim);
+      filter: none;
+      background: var(--panel-2);
+    }
+    .hint {
+      color: #b7b1a2;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+    }
+    .examples {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: #d8d2c4;
+      border-radius: var(--r);
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .chip:hover {
+      color: var(--paper);
+      border-color: var(--line-hi);
+      background: var(--panel-2);
+      filter: none;
+    }
+
+    /* Doc stack — product metaphor as visual plane */
+    .stack-stage {
+      position: relative;
+      height: 420px;
+      perspective: 1200px;
+      animation: rise 1s ease 0.3s both;
+    }
+    .stack {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    .sheet {
+      position: absolute;
+      width: min(280px, 72%);
+      height: 340px;
+      background: var(--paper);
+      color: #1a1814;
+      border-radius: 3px;
+      padding: 22px 20px;
+      box-shadow:
+        0 1px 0 rgba(0,0,0,0.06),
+        0 20px 50px -20px rgba(0,0,0,0.65);
+      transform-origin: 50% 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sheet .label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7a7468;
+      margin-bottom: 10px;
+    }
+    .sheet .title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+    }
+    .sheet .lines {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sheet .lines i {
+      display: block;
+      height: 3px;
+      background: #d4cfc0;
+      border-radius: 1px;
+      font-style: normal;
+    }
+    .sheet .lines i:nth-child(1) { width: 92%; }
+    .sheet .lines i:nth-child(2) { width: 78%; }
+    .sheet .lines i:nth-child(3) { width: 86%; }
+    .sheet .lines i:nth-child(4) { width: 64%; }
+    .sheet .lines i:nth-child(5) { width: 72%; margin-top: 10px; }
+    .sheet .lines i:nth-child(6) { width: 88%; }
+    .sheet .lines i:nth-child(7) { width: 55%; }
+    .sheet.accent-sheet {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .sheet.accent-sheet .label { color: rgba(12,11,9,0.55); }
+    .sheet.accent-sheet .lines i { background: rgba(12,11,9,0.18); }
+
+    .sheet.s1 { --ox: -42px; --oy: 28px; --or: -8deg; z-index: 1; }
+    .sheet.s2 { --ox: -18px; --oy: 14px; --or: -4deg; z-index: 2; animation-delay: 0.3s; animation-duration: 8s; }
+    .sheet.s3 { --ox: 6px; --oy: 4px; --or: -1deg; z-index: 3; animation-delay: 0.6s; animation-duration: 6.5s; }
+    .sheet.s4 { --ox: 28px; --oy: -4px; --or: 3deg; z-index: 4; animation-delay: 0.15s; animation-duration: 7.5s; }
+    .sheet.s5 { --ox: 48px; --oy: -14px; --or: 6deg; z-index: 5; animation-delay: 0.45s; animation-duration: 8.2s; }
+    .sheet.s6 { --ox: 12px; --oy: -28px; --or: 1.5deg; z-index: 6; animation-delay: 0.75s; animation-duration: 6.8s; }
+    .sheet.s1, .sheet.s2, .sheet.s3, .sheet.s4, .sheet.s5, .sheet.s6 {
+      animation: sheetFloat 7s ease-in-out infinite;
+      transform: translate(var(--ox), var(--oy)) rotate(var(--or));
+    }
+    @keyframes sheetFloat {
+      0%, 100% { transform: translate(var(--ox), var(--oy)) rotate(var(--or)) translateY(0); }
+      50% { transform: translate(var(--ox), var(--oy)) rotate(var(--or)) translateY(-12px); }
+    }
+
+    .stack-stage:hover .sheet.s1 { transform: translate(-70px, 40px) rotate(-12deg); }
+    .stack-stage:hover .sheet.s2 { transform: translate(-36px, 20px) rotate(-7deg); }
+    .stack-stage:hover .sheet.s3 { transform: translate(-8px, 6px) rotate(-2deg); }
+    .stack-stage:hover .sheet.s4 { transform: translate(40px, -8px) rotate(5deg); }
+    .stack-stage:hover .sheet.s5 { transform: translate(78px, -24px) rotate(10deg); }
+    .stack-stage:hover .sheet.s6 { transform: translate(14px, -48px) rotate(2deg) scale(1.02); }
+    .stack-stage:hover .sheet { animation: none; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Progress + results */
+    .progress-wrap { margin: 16px 0 4px; }
+    .progress-track { height: 2px; background: var(--line); overflow: hidden; }
+    .progress-bar {
+      height: 100%; width: 0; background: var(--accent);
+      transition: width 0.45s ease;
+    }
+    .status {
+      margin-top: 10px;
+      min-height: 1.25em;
+      color: var(--paper-dim);
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+    }
+    .status.err { color: var(--warn); }
+
+    .toolbar { display: flex; gap: 8px; margin: 20px 0 12px; flex-wrap: wrap; }
+    .toolbar:empty { display: none; }
+
+    .docs { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .doc {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      animation: rise 0.35s ease both;
+    }
+    .doc.active { border-color: var(--accent); }
+    .doc-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .doc-head:hover { background: var(--panel-2); }
+    .doc-num {
+      width: 26px; height: 26px; flex: 0 0 26px;
+      display: grid; place-items: center;
+      font-size: 0.7rem; font-weight: 500;
+      font-family: var(--font-mono);
+      background: var(--void);
+      border: 1px solid var(--line);
+      color: var(--paper-dim);
+      border-radius: var(--r);
+      transition: all 0.25s;
+    }
+    .doc.active .doc-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .doc.done .doc-num {
+      background: transparent;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .doc-title { font-weight: 500; flex: 1; font-size: 0.95rem; }
+    .doc-state {
+      font-size: 0.72rem;
+      color: #6a655a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+    }
+    .doc.active .doc-state, .doc.done .doc-state { color: var(--accent); }
+    .spinner {
+      width: 11px; height: 11px;
+      border: 1.5px solid var(--line-hi);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .doc-body { display: none; border-top: 1px solid var(--line); }
+    .doc.open .doc-body { display: block; }
+    .caret { transition: transform 0.2s; color: #6a655a; font-size: 0.65rem; }
+    .doc.open .caret { transform: rotate(90deg); }
+
+    pre.raw {
+      margin: 0; padding: 16px; max-height: 480px; overflow: auto;
+      font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55;
+      white-space: pre-wrap; word-break: break-word;
+      color: var(--paper); background: var(--void);
+    }
+    pre.raw.hidden, .md.hidden { display: none; }
+
+    .md { padding: 8px 22px 20px; max-height: 540px; overflow: auto; }
+    .md h1, .md h2, .md h3, .md h4 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.25;
+      margin: 1.1em 0 0.4em;
+      letter-spacing: -0.02em;
+      color: var(--paper);
+    }
+    .md h1 { font-size: 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: 0.3em; }
+    .md h2 { font-size: 1.2rem; border-bottom: 1px solid var(--line); padding-bottom: 0.2em; }
+    .md h3 { font-size: 1.05rem; }
+    .md h4 { font-size: 0.95rem; color: var(--paper-dim); font-family: var(--font-body); font-weight: 500; }
+    .md p { margin: 0.55em 0; color: var(--paper-dim); }
+    .md ul, .md ol { margin: 0.45em 0; padding-left: 1.4em; color: var(--paper-dim); }
+    .md li { margin: 0.2em 0; }
+    .md a { color: var(--accent); }
+    .md strong { color: var(--paper); }
+    .md em { color: var(--paper-dim); }
+    .md hr { border: none; border-top: 1px solid var(--line); margin: 1.1em 0; }
+    .md blockquote {
+      margin: 0.7em 0; padding: 0.15em 0 0.15em 1em;
+      border-left: 2px solid var(--accent); color: var(--paper-dim);
+    }
+    .md code {
+      font-family: var(--font-mono); font-size: 0.84em;
+      background: var(--void); border: 1px solid var(--line);
+      border-radius: 2px; padding: 1px 5px; color: var(--accent);
+    }
+    .md pre.code {
+      background: var(--void); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 12px 14px; overflow: auto; margin: 0.65em 0;
+    }
+    .md pre.code code { background: none; border: none; padding: 0; font-size: 0.78rem; color: var(--paper); }
+    .md table { border-collapse: collapse; width: 100%; margin: 0.7em 0; font-size: 0.86rem; }
+    .md th, .md td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; color: var(--paper-dim); }
+    .md th { background: var(--panel-2); color: var(--paper); font-weight: 500; }
+    .doc-actions { display: flex; gap: 8px; padding: 0 16px 16px; flex-wrap: wrap; }
+    .doc-actions button { padding: 7px 12px; font-size: 0.78rem; }
+
+    /* Marketing */
+    section.block {
+      padding: 88px 0 0;
+      border-top: 1px solid var(--line);
+      margin-top: 80px;
+      scroll-margin-top: 72px;
+    }
+    section.block .sec-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 14px;
+    }
+    section.block h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      margin: 0 0 14px;
+      line-height: 1.05;
+    }
+    section.block h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    section.block p.lead {
+      color: var(--paper-dim);
+      max-width: 34em;
+      margin: 0 0 40px;
+      font-size: 1.05rem;
+    }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+    @media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }
+    .step {
+      padding: 0 28px 0 0;
+      border-right: 1px solid var(--line);
+      padding-right: 28px;
+      margin-right: 28px;
+    }
+    .step:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+    @media (max-width: 800px) {
+      .step { border-right: none; border-bottom: 1px solid var(--line); margin: 0 0 24px; padding: 0 0 24px; }
+      .step:last-child { border-bottom: none; margin: 0; padding: 0; }
+    }
+    .step .n {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      font-weight: 400;
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+    .step p { margin: 0; color: var(--paper-dim); font-size: 0.95rem; }
+
+    /* ——— Why: editorial feature rail ——— */
+    .showcase {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.9fr) 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .showcase { grid-template-columns: 1fr; gap: 28px; }
+    }
+    .showcase-intro {
+      position: sticky;
+      top: 80px;
+    }
+    .showcase-intro .sec-label { margin-bottom: 14px; }
+    .showcase-intro h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      margin: 0 0 16px;
+      color: var(--paper);
+    }
+    .showcase-intro h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .showcase-intro .lead {
+      margin: 0;
+      color: var(--paper-dim);
+      font-size: 1.02rem;
+      line-height: 1.5;
+      max-width: 22em;
+    }
+
+    .feature-rail { border-top: 1px solid var(--line); }
+    .feature-row {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 20px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+      transition: background 0.2s;
+    }
+    .feature-row:hover { background: rgba(235, 230, 218, 0.02); }
+    .feature-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 2.4rem;
+      line-height: 1;
+      color: var(--accent);
+      letter-spacing: -0.04em;
+      padding-top: 2px;
+    }
+    .feature-row h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--paper);
+    }
+    .feature-row p {
+      margin: 0;
+      color: var(--paper-dim);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      max-width: 38em;
+    }
+    .feature-row code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      color: var(--accent);
+    }
+
+    /* ——— Output: document catalog ——— */
+    .doc-catalog {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 700px) {
+      .doc-catalog { grid-template-columns: 1fr; }
+    }
+    .doc-card {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      min-height: 128px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .doc-card:hover {
+      border-color: var(--line-hi);
+      transform: translateY(-2px);
+    }
+    .doc-card .spine {
+      background: var(--paper);
+      color: #1a1814;
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      border-right: 1px solid rgba(12, 11, 9, 0.08);
+    }
+    .doc-card .spine .code {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      writing-mode: horizontal-tb;
+    }
+    .doc-card .spine .idx {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.8rem;
+      line-height: 1;
+      color: #7a7468;
+    }
+    .doc-card:nth-child(even) .spine {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .doc-card:nth-child(even) .spine .idx {
+      color: rgba(12, 11, 9, 0.45);
+    }
+    .doc-card .body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .doc-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--paper);
+      line-height: 1.15;
+    }
+    .doc-card p {
+      margin: 0;
+      color: var(--paper-dim);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .faq details {
+      border-top: 1px solid var(--line);
+      padding: 18px 0;
+      cursor: pointer;
+    }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+    .faq summary {
+      font-weight: 500;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 1rem;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-family: var(--font-mono);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq p {
+      color: var(--paper-dim);
+      margin: 12px 0 0;
+      font-size: 0.95rem;
+      max-width: 40em;
+    }
+
+    footer {
+      margin-top: 88px;
+      padding: 36px 0 64px;
+      border-top: 1px solid var(--line);
+      color: var(--paper-dim);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    footer .brand-nav { display: block; margin-bottom: 4px; font-size: 1.6rem; }
+    footer .big {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--paper);
+      line-height: 1.15;
+      max-width: 14em;
+    }
+
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 40;
+      width: 40px; height: 40px;
+      border-radius: var(--r);
+      display: grid; place-items: center;
+      background: var(--accent);
+      color: var(--accent-ink);
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; }
+    .to-top:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="base"></div>
+    <div class="spot"></div>
+    <div class="spot s2"></div>
+    <div class="shaft"></div>
+    <div class="grid"></div>
+    <div class="grid-fine"></div>
+    <div class="horizon"></div>
+    <div class="mark">06</div>
+    <div class="grain"></div>
+    <div class="scan"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <nav id="nav">
+    <div class="wrap">
+      <a href="#top" class="brand-nav">Vibe<span>Docs</span></a>
+      <div class="links">
+        <a href="#generate">Generate</a>
+        <a href="#how">Process</a>
+        <a href="#features">Why</a>
+        <a href="#docs-info">Output</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero" id="top">
+      <h1 class="brand-hero">Vibe<em>Docs</em></h1>
+
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <p class="hero-line">One idea in. <strong>Six build-ready planning documents</strong> out — consistent, streamed live, ready for any coding agent.</p>
+          <div class="hero-cta">
+            <a class="cta" href="#generate">Start generating →</a>
+            <a class="ghost-link" href="#how">See how it works</a>
+          </div>
+          <p class="hero-meta">PRD · TRD · App Flow · UI/UX · Schema · Implementation</p>
+        </div>
+
+        <div class="stack-stage" aria-hidden="true">
+          <div class="stack">
+            <div class="sheet s1">
+              <div class="label">01 — PRD</div>
+              <h3 class="title">Product Requirements</h3>
+              <div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="sheet s2">
+              <div class="label">02 — TRD</div>
+              <h3 class="title">Technical Spec</h3>
+              <div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="sheet s3">
+              <div class="label">03 — Flow</div>
+              <h3 class="title">App Journeys</h3>
+              <div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="sheet s4">
+              <div class="label">04 — UI/UX</div>
+              <h3 class="title">Design Brief</h3>
+              <div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="sheet s5">
+              <div class="label">05 — Schema</div>
+              <h3 class="title">Backend Model</h3>
+              <div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="sheet s6 accent-sheet">
+              <div class="label">06 — Plan</div>
+              <h3 class="title">Build Roadmap</h3>
+              <div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="block" id="generate">
+      <p class="sec-label">Generate</p>
+      <h2>Describe the idea.<br />Get the plan.</h2>
+      <p class="lead">Type a sentence or two. VibeDocs streams six consistent planning documents — ready to hand to any coding agent.</p>
+
+      <div class="composer">
+        <div class="term-bar">
+          <span class="term-dot on"></span>
+          <span class="term-dot"></span>
+          <span class="term-dot"></span>
+          <span class="path">idea → planning/</span>
+          <span class="kbd">⌘↵</span>
+        </div>
+        <div class="composer-body">
+          <textarea id="idea" placeholder="Describe your app idea in a sentence or two…
+e.g. A mobile-first habit tracker that uses streaks and friendly nudges to help people build one new habit at a time."></textarea>
+          <div class="row">
+            <button id="go">Generate 6 documents</button>
+            <button id="stop" class="ghost" disabled>Stop</button>
+            <span class="hint">streams in order</span>
+          </div>
+          <div class="examples" id="examples"></div>
+
+          <div class="progress-wrap" id="progressWrap" style="display:none">
+            <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="status" id="status"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar" id="toolbar"></div>
+      <div class="docs" id="docs"></div>
+    </section>
+
+    <section class="block" id="how">
+      <p class="sec-label">Process</p>
+      <h2>Idea to package<br />in three moves.</h2>
+      <p class="lead">From a one-line prompt to a full planning set in under a minute — no templates to fill.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <h3>Describe</h3>
+          <p>Type a sentence or two about what you want to build. That is the only input required.</p>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3>Stream</h3>
+          <p>Each document writes live, and every finished doc feeds the next so the set stays consistent.</p>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3>Handoff</h3>
+          <p>Copy or download the Markdown and pass it to Cursor, Claude Code, or any coding agent.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="showcase">
+        <div class="showcase-intro">
+          <p class="sec-label">Why</p>
+          <h2>Built for the <em>handoff.</em></h2>
+          <p class="lead">Everything you need to turn a rough idea into something an agent can actually build.</p>
+        </div>
+        <div class="feature-rail">
+          <div class="feature-row">
+            <div class="feature-num">01</div>
+            <div>
+              <h3>Consistent by design</h3>
+              <p>Each document is generated with the previous ones as context, so stack, schema, and flows stay aligned.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-num">02</div>
+            <div>
+              <h3>Live streaming</h3>
+              <p>No blank wait. Watch every document appear in real time, rendered as clean Markdown.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-num">03</div>
+            <div>
+              <h3>Agent-ready output</h3>
+              <p>Structured headings, tables, and diagrams formatted so a coding agent can follow them top to bottom.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-num">04</div>
+            <div>
+              <h3>One-click export</h3>
+              <p>Download each doc individually or grab the full combined Markdown for your repo’s <code>/docs</code> folder.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-num">05</div>
+            <div>
+              <h3>No account required</h3>
+              <p>Open the page, type an idea, generate. Nothing to install, no credit card.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="docs-info">
+      <p class="sec-label">Output</p>
+      <h2>The six <em>documents.</em></h2>
+      <p class="lead">A planning package that mirrors how product teams scope a build.</p>
+      <div class="doc-catalog">
+        <article class="doc-card">
+          <div class="spine"><span class="code">PRD</span><span class="idx">01</span></div>
+          <div class="body">
+            <h3>Product Requirements</h3>
+            <p>Problem, target users, core features, user stories, and success metrics.</p>
+          </div>
+        </article>
+        <article class="doc-card">
+          <div class="spine"><span class="code">TRD</span><span class="idx">02</span></div>
+          <div class="body">
+            <h3>Technical Requirements</h3>
+            <p>Frontend, backend, database, APIs, auth, hosting, and a justified stack table.</p>
+          </div>
+        </article>
+        <article class="doc-card">
+          <div class="spine"><span class="code">FLOW</span><span class="idx">03</span></div>
+          <div class="body">
+            <h3>App Flow</h3>
+            <p>Screens, navigation map, key journeys, and edge or error states.</p>
+          </div>
+        </article>
+        <article class="doc-card">
+          <div class="spine"><span class="code">UI/UX</span><span class="idx">04</span></div>
+          <div class="body">
+            <h3>Design Brief</h3>
+            <p>Visual direction, color palette, typography, spacing, and components.</p>
+          </div>
+        </article>
+        <article class="doc-card">
+          <div class="spine"><span class="code">SCHEMA</span><span class="idx">05</span></div>
+          <div class="body">
+            <h3>Backend Schema</h3>
+            <p>Tables, columns, relationships, roles, and security rules.</p>
+          </div>
+        </article>
+        <article class="doc-card">
+          <div class="spine"><span class="code">PLAN</span><span class="idx">06</span></div>
+          <div class="body">
+            <h3>Implementation Plan</h3>
+            <p>Build phases, milestones, testing, deployment, and a rough timeline.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block faq" id="faq">
+      <p class="sec-label">FAQ</p>
+      <h2>Questions.</h2>
+      <p class="lead">Quick answers before you generate.</p>
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes — describe an idea and generate. There is no account, paywall, or usage limit on the interface.</p>
+      </details>
+      <details>
+        <summary>What can I do with the documents?</summary>
+        <p>Feed them to any AI coding agent (Cursor, Claude Code, etc.), drop them in your repo’s docs folder, or use them to brief a team. The Markdown is yours.</p>
+      </details>
+      <details>
+        <summary>Why six documents instead of one?</summary>
+        <p>Splitting planning into focused documents keeps each one detailed and lets every later doc build on earlier decisions — how a strong product team scopes a project.</p>
+      </details>
+      <details>
+        <summary>How long does generation take?</summary>
+        <p>Usually well under a minute for the full set. Each document streams live, so you see progress immediately.</p>
+      </details>
+      <details>
+        <summary>Can I edit the output?</summary>
+        <p>Yes. The documents are a starting point — copy them, tweak them, and regenerate with a more detailed idea any time.</p>
+      </details>
+    </section>
+
+    <footer>
+      <div>
+        <a href="#generate" class="brand-nav">Vibe<span>Docs</span></a>
+        <div>Planning docs for agents that ship.</div>
+      </div>
+      <div class="big">One idea → a complete, build-ready package.</div>
+    </footer>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const ideaEl = $("idea");
+    const goBtn = $("go");
+    const stopBtn = $("stop");
+    const statusEl = $("status");
+    const docsEl = $("docs");
+    const toolbarEl = $("toolbar");
+    const progressWrap = $("progressWrap");
+    const progressBar = $("progressBar");
+
+    const nav = $("nav");
+    const toTop = $("toTop");
+    window.addEventListener("scroll", () => {
+      nav.classList.toggle("scrolled", window.scrollY > 8);
+      toTop.classList.toggle("show", window.scrollY > 500);
+    });
+    toTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    const EXAMPLES = [
+      "A habit tracker that uses streaks and friendly nudges.",
+      "A marketplace for local home cooks to sell meals.",
+      "A team retro tool with anonymous feedback and voting.",
+      "A flashcard app that generates cards from PDFs with AI.",
+    ];
+    EXAMPLES.forEach((ex) => {
+      const c = document.createElement("button");
+      c.type = "button";
+      c.className = "chip";
+      c.textContent = ex;
+      c.onclick = () => { ideaEl.value = ex; ideaEl.focus(); };
+      $("examples").appendChild(c);
+    });
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    const CODE_OPEN = "", CODE_CLOSE = "";
+    function inline(s) {
+      const codes = [];
+      s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return CODE_OPEN + (codes.length - 1) + CODE_CLOSE; });
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+      s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      s = s.replace(new RegExp(CODE_OPEN + "(\\d+)" + CODE_CLOSE, "g"), (_, i) => "<code>" + codes[+i] + "</code>");
+      return s;
+    }
+    function renderMarkdown(src) {
+      const lines = escapeHtml(src).split("\n");
+      let html = "", i = 0, listType = null;
+      const closeList = () => { if (listType) { html += "</" + listType + ">"; listType = null; } };
+      while (i < lines.length) {
+        let line = lines[i];
+        if (/^\s*```/.test(line)) {
+          closeList(); i++;
+          let buf = [];
+          while (i < lines.length && !/^\s*```/.test(lines[i])) buf.push(lines[i++]);
+          i++;
+          html += '<pre class="code"><code>' + buf.join("\n") + "</code></pre>";
+          continue;
+        }
+        if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length &&
+            /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1]) && lines[i + 1].includes("-")) {
+          closeList();
+          const splitRow = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+          const headers = splitRow(line);
+          i += 2;
+          let body = "";
+          while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) {
+            body += "<tr>" + splitRow(lines[i]).map((c) => "<td>" + inline(c) + "</td>").join("") + "</tr>";
+            i++;
+          }
+          html += "<table><thead><tr>" + headers.map((h) => "<th>" + inline(h) + "</th>").join("") +
+                  "</tr></thead><tbody>" + body + "</tbody></table>";
+          continue;
+        }
+        const h = line.match(/^(#{1,6})\s+(.*)$/);
+        if (h) { closeList(); const lvl = Math.min(h[1].length, 4); html += "<h" + lvl + ">" + inline(h[2]) + "</h" + lvl + ">"; i++; continue; }
+        if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { closeList(); html += "<hr>"; i++; continue; }
+        if (/^\s*>\s?/.test(line)) {
+          closeList(); let buf = [];
+          while (i < lines.length && /^\s*>\s?/.test(lines[i])) { buf.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
+          html += "<blockquote>" + inline(buf.join(" ")) + "</blockquote>"; continue;
+        }
+        const ol = line.match(/^\s*\d+\.\s+(.*)$/);
+        if (ol) { if (listType !== "ol") { closeList(); html += "<ol>"; listType = "ol"; } html += "<li>" + inline(ol[1]) + "</li>"; i++; continue; }
+        const ul = line.match(/^\s*[-*+]\s+(.*)$/);
+        if (ul) { if (listType !== "ul") { closeList(); html += "<ul>"; listType = "ul"; } html += "<li>" + inline(ul[1]) + "</li>"; i++; continue; }
+        if (/^\s*$/.test(line)) { closeList(); i++; continue; }
+        closeList();
+        let buf = [line]; i++;
+        while (i < lines.length && lines[i].trim() &&
+               !/^\s*(#{1,6}\s|[-*+]\s|\d+\.\s|>|```|\|)/.test(lines[i]) &&
+               !/^\s*([-*_])(\s*\1){2,}\s*$/.test(lines[i])) { buf.push(lines[i]); i++; }
+        html += "<p>" + inline(buf.join(" ")) + "</p>";
+      }
+      closeList();
+      return html;
+    }
+
+    let controller = null;
+    let running = false;
+    const docNodes = {};
+    let generated = [];
+    let totalDocs = 6;
+
+    function setRunning(isRunning) {
+      goBtn.disabled = isRunning;
+      stopBtn.disabled = !isRunning;
+      ideaEl.disabled = isRunning;
+      goBtn.textContent = isRunning ? "Generating…" : "Generate 6 documents";
+    }
+    function reset() {
+      docsEl.innerHTML = ""; toolbarEl.innerHTML = "";
+      for (const k in docNodes) delete docNodes[k];
+      generated = [];
+      statusEl.className = "status"; statusEl.textContent = "";
+      progressWrap.style.display = "block"; progressBar.style.width = "0%";
+    }
+    function setProgress(done) { progressBar.style.width = Math.round((done / totalDocs) * 100) + "%"; }
+
+    function ensureDocNode(id, title, index, total) {
+      if (docNodes[id]) return docNodes[id];
+      const el = document.createElement("div");
+      el.className = "doc active open";
+      el.innerHTML =
+        '<div class="doc-head">' +
+          '<span class="doc-num">' + (index + 1) + '</span>' +
+          '<span class="doc-title">' + title + '</span>' +
+          '<span class="doc-state"><span class="spinner"></span> writing…</span>' +
+          '<span class="caret">▶</span>' +
+        '</div>' +
+        '<div class="doc-body"><div class="md"></div><pre class="raw hidden"></pre><div class="doc-actions"></div></div>';
+      el.querySelector(".doc-head").onclick = () => el.classList.toggle("open");
+      docsEl.appendChild(el);
+      const node = { el, pre: el.querySelector("pre"), md: el.querySelector(".md"),
+                     actions: el.querySelector(".doc-actions"), raw: "", showRaw: false };
+      docNodes[id] = node;
+      return node;
+    }
+    function renderNode(node) {
+      if (node.showRaw) { node.pre.textContent = node.raw; node.pre.classList.remove("hidden"); node.md.classList.add("hidden"); }
+      else { node.md.innerHTML = renderMarkdown(node.raw); node.md.classList.remove("hidden"); node.pre.classList.add("hidden"); }
+    }
+    function download(filename, content) {
+      const blob = new Blob([content], { type: "text/markdown" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function handleStart(d) {
+      totalDocs = d.total;
+      Object.values(docNodes).forEach((n) => n.el.classList.remove("open", "active"));
+      const node = ensureDocNode(d.id, d.title, d.index, d.total);
+      node.el.classList.add("open", "active");
+      statusEl.textContent = "Generating " + (d.index + 1) + " of " + d.total + ": " + d.title + "…";
+      setProgress(d.index);
+    }
+    function handleToken(d) {
+      const node = docNodes[d.id];
+      if (!node) return;
+      node.raw += d.chunk; renderNode(node);
+      const view = node.showRaw ? node.pre : node.md; view.scrollTop = view.scrollHeight;
+    }
+    function handleDone(d) {
+      const node = ensureDocNode(d.id, d.title, d.index, d.total);
+      node.el.classList.remove("active"); node.el.classList.add("done");
+      node.el.querySelector(".doc-state").textContent = "done";
+      node.raw = d.content; renderNode(node);
+      node.actions.innerHTML = "";
+      const toggle = document.createElement("button");
+      toggle.className = "ghost"; toggle.textContent = "View raw";
+      toggle.onclick = () => { node.showRaw = !node.showRaw; toggle.textContent = node.showRaw ? "View rendered" : "View raw"; renderNode(node); };
+      const dl = document.createElement("button");
+      dl.className = "ghost"; dl.textContent = "Download " + d.filename;
+      dl.onclick = () => download(d.filename, d.content);
+      const copy = document.createElement("button");
+      copy.className = "ghost"; copy.textContent = "Copy";
+      copy.onclick = async () => { await navigator.clipboard.writeText(d.content); copy.textContent = "Copied!"; setTimeout(() => (copy.textContent = "Copy"), 1500); };
+      node.actions.append(toggle, copy, dl);
+      generated.push({ id: d.id, title: d.title, filename: d.filename, content: d.content });
+      setProgress(d.index + 1);
+    }
+
+    async function generateDoc(idea, index) {
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idea: idea, index: index, prior: generated }),
+        signal: controller.signal,
+      });
+      if (!res.ok || !res.body) throw new Error("Server returned " + res.status + ".");
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let sep;
+        while ((sep = buffer.indexOf("\n\n")) !== -1) {
+          const frame = buffer.slice(0, sep);
+          buffer = buffer.slice(sep + 2);
+          let event = "message", data = "";
+          for (const line of frame.split("\n")) {
+            if (line.startsWith("event:")) event = line.slice(6).trim();
+            else if (line.startsWith("data:")) data += line.slice(5).trim();
+          }
+          if (!data) continue;
+          const d = JSON.parse(data);
+          if (event === "start") handleStart(d);
+          else if (event === "token") handleToken(d);
+          else if (event === "done") handleDone(d);
+          else if (event === "error") throw new Error(d.message || "Generation failed.");
+        }
+      }
+    }
+
+    async function start() {
+      const idea = ideaEl.value.trim();
+      if (!idea) { ideaEl.focus(); return; }
+      reset(); setRunning(true); running = true;
+      controller = new AbortController();
+      statusEl.textContent = "Connecting…";
+
+      try {
+        for (let i = 0; i < totalDocs; i++) {
+          if (!running) return;
+          await generateDoc(idea, i);
+        }
+        statusEl.textContent = "All " + generated.length + " documents generated.";
+        setProgress(totalDocs);
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        statusEl.className = "status err";
+        statusEl.textContent = "Error: " + ((err && err.message) || "Connection lost.");
+      } finally {
+        finishUp();
+      }
+    }
+    function finishUp() { running = false; controller = null; setRunning(false); buildToolbar(); }
+    function buildToolbar() {
+      toolbarEl.innerHTML = "";
+      if (generated.length === 0) return;
+      const all = document.createElement("button");
+      all.textContent = "Download all (combined .md)";
+      all.onclick = () => {
+        const idea = ideaEl.value.trim();
+        const combined = "# Project Planning Docs\n\n> Idea: " + idea + "\n\n" +
+          generated.map((d) => d.content).join("\n\n---\n\n");
+        download("00-all-docs.md", combined);
+      };
+      toolbarEl.appendChild(all);
+    }
+    function stop() { running = false; if (controller) controller.abort(); statusEl.textContent = "Stopped."; setRunning(false); buildToolbar(); }
+
+    goBtn.onclick = start;
+    stopBtn.onclick = stop;
+    ideaEl.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") start(); });
+  </script>
+</body>
+</html>
