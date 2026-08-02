@@ -1,0 +1,5 @@
+"""Auth audit action codes (M1+)."""
+
+LOGIN_SUCCESS = "LOGIN_SUCCESS"
+LOGIN_FAILED = "LOGIN_FAILED"
+# Future: TOKEN_REFRESH, LOGOUT

@@ -1,0 +1,47 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js (M6+)
+node_modules/
+apps/web/.next/
+apps/web/out/
+*.tsbuildinfo
+
+# Models & media (local volumes)
+models/*.pt
+models/*.onnx
+models/*.engine
+models/**/*
+!models/README.md
+data/clips/
+clips/
+*.mp4
+*.avi
+*.mkv
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Docker volumes / local overrides
+deploy/compose/docker-compose.override.yml

@@ -1,0 +1,16 @@
+# AIGuard edge worker — M0 idle stub (no OpenCV/YOLO)
+FROM python:3.12-slim AS base
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/packages:/app/apps
+
+FROM base AS deps
+COPY pyproject.toml README.md ./
+COPY packages ./packages
+COPY apps ./apps
+RUN pip install --no-cache-dir -e .
+
+FROM deps AS runtime
+VOLUME ["/models", "/clips"]
+CMD ["python", "-m", "edge_worker.main"]

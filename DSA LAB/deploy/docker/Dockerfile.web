@@ -1,0 +1,4 @@
+# AIGuard web — M0 static placeholder (Next.js deferred to M6)
+FROM nginx:1.27-alpine
+COPY apps/web/public/ /usr/share/nginx/html/
+EXPOSE 80

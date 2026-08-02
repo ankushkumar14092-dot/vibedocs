@@ -1,0 +1,14 @@
+{
+  "name": "aiguard-web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "AIGuard dashboard — Next.js 15 App Router deferred to Milestone 6. M0 serves static placeholder via nginx.",
+  "scripts": {
+    "dev": "echo 'Next.js app deferred to M6 — see README.md'",
+    "build": "echo 'Next.js app deferred to M6'",
+    "start": "echo 'Next.js app deferred to M6'"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

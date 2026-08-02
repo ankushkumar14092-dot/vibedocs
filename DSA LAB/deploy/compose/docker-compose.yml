@@ -1,0 +1,103 @@
+# AIGuard M0 — Compose stack (api, edge, web, postgres, redis)
+# Usage: docker compose -f deploy/compose/docker-compose.yml up --build -d
+
+name: aiguard
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aiguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aiguard_dev_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-aiguard}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aiguard} -d ${POSTGRES_DB:-aiguard}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.api
+    env_file:
+      - ../../.env.example
+    environment:
+      # Always use Compose DNS hostname (do not inherit host DATABASE_URL)
+      DATABASE_URL: postgresql+asyncpg://aiguard:aiguard_dev_change_me@postgres:5432/aiguard
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_secret}
+      JWT_ISSUER: ${JWT_ISSUER:-aiguard-api}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-aiguard-web}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@bharat.ai}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change_me_admin_password}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:8080}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    restart: unless-stopped
+
+  edge:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.edge
+    env_file:
+      - ../../.env.example
+    environment:
+      AIGUARD_EDGE_ONCE: ${AIGUARD_EDGE_ONCE:-0}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      MODEL_PATH: /models
+    volumes:
+      - models:/models
+      - clips:/clips
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  models:
+  clips:
